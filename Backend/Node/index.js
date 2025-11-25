@@ -6,7 +6,7 @@ const app = express();
 app.use(express.json());
 
 // Conexión a SQLite
-const dbPath = path.resolve(__dirname, '.Dispatch.db');
+const dbPath = path.resolve(__dirname, '../Dispatch.db');
 const db = new sqlite3.Database(dbPath, (err) => {
     if (err) console.error(err);
     else console.log('Base de datos conectada.');
