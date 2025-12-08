@@ -1,0 +1,62 @@
+{
+	"info": {
+		"_postman_id": "f5faa08b-60ce-4c63-987b-40d90615c56d",
+		"name": "heroes",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48503972"
+	},
+	"item": [
+		{
+			"name": "Get (Todos)",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "Post",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"NombreHeroe\": \"Invisigal\",\r\n  \"NombreReal\": \"Courtney\",\r\n  \"Edad\": 27,\r\n  \"LugarNacimiento\": \"Los Angeles, CA\",\r\n  \"FechaReclutamiento\": \"15/11/2024\",\r\n  \"Activo\": 1,\r\n  \"Mutante\": 0,\r\n  \"Altura\": 165.1\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/heroes",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"heroes"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Put",
+			"request": {
+				"method": "PUT",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "Delete",
+			"request": {
+				"method": "DELETE",
+				"header": []
+			},
+			"response": []
+		}
+	]
+}
