@@ -1,0 +1,191 @@
+body {
+    margin: 0;
+    background: #0f1a24;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+/* HEADER */
+
+header {
+    text-align: center;
+    background: #142331;
+    padding: 25px 0;
+    border-bottom: 4px solid #1aa3ff;
+}
+
+header h1 {
+    margin: 0;
+    color: #7cdcff;
+    font-size: 32px;
+}
+
+/* ICON GRID */
+
+.icon-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    width: 70%;
+    margin: 25px auto;
+}
+
+.icon img {
+    width: 100%;
+    border-radius: 12px;
+    border: 3px solid transparent;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.icon img:hover {
+    border: 3px solid #1aa3ff;
+}
+
+.instruccion {
+    text-align: center;
+    opacity: 0.7;
+}
+
+/* FICHAS DE HÉROES */
+
+.hero-card {
+    display: flex;
+    gap: 30px;
+    width: 80%;
+    margin: 40px auto;
+    padding: 25px;
+    background: #121e28;
+    border-radius: 15px;
+    border: 2px solid #1aa3ff;
+}
+
+.hero-main {
+    width: 45%;
+    border-radius: 12px;
+}
+
+.info {
+    width: 55%;
+}
+
+.mugshot {
+    width: 180px;
+    display: block;
+    margin: 0 auto 15px;
+    border-radius: 10px;
+}
+
+.hero-card h2 {
+    text-align: center;
+}
+
+.hero-card p {
+    margin: 6px 0;
+    font-size: 18px;
+}
+
+/* FICHA GENERAL */
+
+.ficha {
+    display: flex;
+    justify-content: space-between;
+    background: #0d1b24;
+    padding: 40px;
+    border: 2px solid #29b3ff;
+    border-radius: 12px;
+    margin: 40px auto;
+    width: 80%;
+    gap: 30px;
+}
+
+/* Izquierda: Mugshot */
+.ficha-izq img {
+    width: 230px;
+    border-radius: 10px;
+    border: 2px solid #29b3ff;
+}
+
+/* Centro: datos */
+.ficha-centro h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.info-lista li {
+    margin: 8px 0;
+    font-size: 18px;
+}
+
+/* Derecha: atributos */
+.ficha-der {
+    background: #132734;
+    padding: 20px;
+    border-radius: 10px;
+    width: 260px;
+    border: 1px solid #29b3ff;
+}
+
+.atributo-box {
+    margin-bottom: 15px;
+}
+
+.barra {
+    width: 100%;
+    height: 10px;
+    background: #0b151c;
+    border-radius: 5px;
+    margin-top: 5px;
+}
+
+.barra div {
+    height: 100%;
+    background: #29b3ff;
+    border-radius: 5px;
+}
+
+/* ICONOS DE HÉROES */
+
+.iconos {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 20px;
+    width: 80%;
+    margin: 30px auto;
+}
+
+.icono {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 12px;
+    padding: 5px;
+    background: #ffe9a6;
+    border: 2px solid #a88b37;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.icono:hover {
+    transform: scale(1.1);
+}
+
+/* Móvil */
+@media (max-width: 768px) {
+    .iconos {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .ficha {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .ficha-der {
+        width: 100%;
+    }
+
+    .ficha-izq img {
+        margin: auto;
+    }
+}
