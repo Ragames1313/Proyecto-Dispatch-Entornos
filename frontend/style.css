@@ -1,191 +1,250 @@
+/* Importo la fuente principal */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+/* Colores y variables para no repetirlos */
+:root {
+  --fondo-oscuro-1: #0d1b22;
+  --fondo-oscuro-2: #071216;
+
+  --dorado-1: #bb8c2c;
+  --dorado-2: #d4a93a;
+
+  --tarjeta-1: #f6e1a3;
+  --tarjeta-2: #ffeab7;
+
+  --texto: #111;
+
+  --barra-1: #3fb4ff;
+  --barra-2: #0f8cf5;
+}
+
+/* Fondo general de la página */
 body {
-    margin: 0;
-    background: #0f1a24;
-    font-family: Arial, sans-serif;
-    color: white;
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  text-align: center;
+  color: var(--texto);
+  background:
+    radial-gradient(900px 500px at 12% 6%, rgba(30,60,70,0.12) 0%, transparent 60%),
+    linear-gradient(180deg, var(--fondo-oscuro-1), var(--fondo-oscuro-2));
 }
 
-/* HEADER */
-
-header {
-    text-align: center;
-    background: #142331;
-    padding: 25px 0;
-    border-bottom: 4px solid #1aa3ff;
-}
-
+/* Estilo del título principal */
 header h1 {
-    margin: 0;
-    color: #7cdcff;
-    font-size: 32px;
+  color: var(--dorado-2);
+  font-size: 38px;
+  margin-bottom: 20px;
+  text-shadow: 0 6px 18px rgba(0,0,0,0.45);
 }
 
-/* ICON GRID */
+/* Contenedor de los iconos de héroes */
+#hero-list {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
 
-.icon-grid {
+/* Aspecto de cada icono */
+#hero-list img {
+  width: 110px;
+  height: 110px;
+  border-radius: 12px;
+  border: 4px solid var(--dorado-2);
+  background: #f7e6b1;
+  cursor: pointer;
+  transition: 0.2s;
+  object-fit: cover;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+}
+
+/* Efecto al pasar el ratón */
+#hero-list img:hover {
+  transform: scale(1.08);
+}
+
+/* Icono cuando está seleccionado */
+#hero-list img.active {
+  box-shadow: 0 0 0 3px var(--fondo-oscuro-1), 0 0 0 6px var(--dorado-2);
+  transform: scale(1.04);
+  border-color: var(--dorado-1);
+}
+
+/* Ajustes para móviles en los iconos */
+@media (max-width: 900px) {
+  #hero-list {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    width: 70%;
-    margin: 25px auto;
+    grid-template-columns: repeat(4, 82px);
+    gap: 14px;
+  }
+  #hero-list img {
+    width: 82px;
+    height: 82px;
+    border-width: 3px;
+  }
 }
 
-.icon img {
-    width: 100%;
-    border-radius: 12px;
-    border: 3px solid transparent;
-    transition: 0.2s;
-    cursor: pointer;
+/* Caja donde va toda la información del héroe */
+#hero-card {
+  width: 90%;
+  max-width: 1400px;
+  margin: auto;
+  margin-bottom: 60px;
+  padding: 35px;
+  border: 4px solid var(--dorado-1);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(246,225,163,0.98), rgba(255,234,183,0.98));
+  box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+  box-sizing: border-box;
 }
 
-.icon img:hover {
-    border: 3px solid #1aa3ff;
+/* Para ocultar la tarjeta al inicio */
+.hidden {
+  display: none;
 }
 
-.instruccion {
-    text-align: center;
-    opacity: 0.7;
+/* Distribución en columnas */
+#hero-content {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 30px;
+  align-items: start;
+  min-height: 550px;
 }
 
-/* FICHAS DE HÉROES */
-
-.hero-card {
-    display: flex;
-    gap: 30px;
-    width: 80%;
-    margin: 40px auto;
-    padding: 25px;
-    background: #121e28;
-    border-radius: 15px;
-    border: 2px solid #1aa3ff;
+/* Panel izquierdo (nombre e imagen grande) */
+#left-panel {
+  text-align: left;
 }
 
-.hero-main {
-    width: 45%;
-    border-radius: 12px;
+/* Estilo del nombre del héroe */
+#hero-name {
+  margin: 12px 0;
+  font-size: 32px;
+  font-weight: 600;
 }
 
-.info {
-    width: 55%;
+/* Imagen grande con fondo ajustado abajo */
+#hero-main-img {
+  width: 100%;
+  height: 520px;
+  background-size: cover;
+  background-position: bottom center;
+  background-repeat: no-repeat;
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateY(6px);
+  animation: aparecerFoto 0.45s ease-out forwards;
 }
 
-.mugshot {
-    width: 180px;
-    display: block;
-    margin: 0 auto 15px;
-    border-radius: 10px;
+/* Animación para que aparezca suave */
+@keyframes aparecerFoto {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.hero-card h2 {
-    text-align: center;
+/* Sin efectos de hover */
+#hero-main-img:hover {
+  transform: none;
+  filter: none;
 }
 
-.hero-card p {
-    margin: 6px 0;
-    font-size: 18px;
+/* Panel central con la info */
+#center-panel {
+  text-align: left;
 }
 
-/* FICHA GENERAL */
-
-.ficha {
-    display: flex;
-    justify-content: space-between;
-    background: #0d1b24;
-    padding: 40px;
-    border: 2px solid #29b3ff;
-    border-radius: 12px;
-    margin: 40px auto;
-    width: 80%;
-    gap: 30px;
+/* Foto tipo ficha */
+#hero-mugshot {
+  width: 100%;
+  max-width: 350px;
+  margin: 0 auto 20px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.22);
 }
 
-/* Izquierda: Mugshot */
-.ficha-izq img {
-    width: 230px;
-    border-radius: 10px;
-    border: 2px solid #29b3ff;
+/* Recuadro donde van los datos */
+#info {
+  background: linear-gradient(180deg, #fff0c9, #ffeab7);
+  border: 3px solid #c69b32;
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
 }
 
-/* Centro: datos */
-.ficha-centro h2 {
-    font-size: 32px;
-    margin-bottom: 20px;
+#info p {
+  font-size: 18px;
+  margin: 10px 0;
 }
 
-.info-lista li {
-    margin: 8px 0;
-    font-size: 18px;
+/* Panel derecho con atributos */
+#right-panel {
+  background: linear-gradient(180deg, #fff0c9, #ffeab7);
+  border: 3px solid #c69b32;
+  border-radius: 12px;
+  padding: 25px;
+  box-sizing: border-box;
+  text-align: left;
 }
 
-/* Derecha: atributos */
-.ficha-der {
-    background: #132734;
-    padding: 20px;
-    border-radius: 10px;
-    width: 260px;
-    border: 1px solid #29b3ff;
+#right-panel h3 {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 20px;
 }
 
-.atributo-box {
-    margin-bottom: 15px;
+/* Texto de cada barra */
+label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
 }
 
-.barra {
-    width: 100%;
-    height: 10px;
-    background: #0b151c;
-    border-radius: 5px;
-    margin-top: 5px;
+/* Fondo de la barra */
+.bar {
+  background: #e4cfa2;
+  width: 100%;
+  height: 14px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  overflow: hidden;
 }
 
-.barra div {
-    height: 100%;
-    background: #29b3ff;
-    border-radius: 5px;
+/* Relleno de cada barra */
+.bar div {
+  background: linear-gradient(90deg, var(--barra-1), var(--barra-2));
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.35s;
 }
 
-/* ICONOS DE HÉROES */
+/* Colores según cada héroe (para las barras) */
+#hero-card.theme-sonar { --barra-1: #0f4a7a; --barra-2: #163a5a; }
+#hero-card.theme-ganchomortal { --barra-1: #92dd6f; --barra-2: #5d6b20; }
+#hero-card.theme-coupe { --barra-1: #bfc5cc; --barra-2: #0d0d0d; }
+#hero-card.theme-invisigal { --barra-1: #8a6cff; --barra-2: #6a46ff; }
+#hero-card.theme-flambae { --barra-1: #ff9c3f; --barra-2: #ff6a00; }
+#hero-card.theme-malevola { --barra-1: #ff4b4b; --barra-2: #c82121; }
+#hero-card.theme-golem { --barra-1: #8b5a2b; --barra-2: #6b4220; }
+#hero-card.theme-prisma { --barra-1: #6ec6ff; --barra-2: #ff7fbf; }
 
-.iconos {
-    display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    gap: 20px;
-    width: 80%;
-    margin: 30px auto;
+/* Ajustes para pantallas pequeñas */
+@media (max-width: 900px) {
+  #hero-content {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    min-height: auto;
+  }
+
+  #hero-main-img {
+    height: auto;
+    aspect-ratio: 3 / 4;
+  }
 }
 
-.icono {
-    width: 90px;
-    height: 90px;
-    object-fit: cover;
-    border-radius: 12px;
-    padding: 5px;
-    background: #ffe9a6;
-    border: 2px solid #a88b37;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.icono:hover {
-    transform: scale(1.1);
-}
-
-/* Móvil */
-@media (max-width: 768px) {
-    .iconos {
-        grid-template-columns: repeat(4, 1fr);
-    }
-
-    .ficha {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .ficha-der {
-        width: 100%;
-    }
-
-    .ficha-izq img {
-        margin: auto;
-    }
+@media (max-width: 560px) {
+  header h1 { font-size: 30px; }
+  #info p { font-size: 17px; }
 }

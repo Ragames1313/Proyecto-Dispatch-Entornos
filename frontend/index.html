@@ -1,83 +1,86 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dispatch - Base de Datos de Héroes</title>
+    <title>DISPATCH — Base de Datos de Héroes</title>
+
+    <!-- Enlace al CSS donde está todo el diseño -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <h1 class="titulo">DISPATCH — BASE DE DATOS DE HÉROES</h1>
 
-    <!-- FICHA DEL HÉROE -->
-    <div id="ficha" class="ficha">
-        <div class="ficha-izq">
-            <img id="hero-mugshot" src="" alt="Mugshot">
-        </div>
+    <!-- Título principal de la página -->
+    <header>
+        <h1>DISPATCH — BASE DE DATOS DE HÉROES</h1>
+    </header>
 
-        <div class="ficha-centro">
-            <h2 id="hero-nombre">Selecciona un héroe</h2>
+    <!-- Lista de iconos. Cada uno es un héroe para seleccionar -->
+    <div id="hero-list">
+        <img src="img/sonar/sonar_icon.jpg" data-hero="sonar">
+        <img src="img/ganchomortal/ganchomortal_icon.jpg" data-hero="ganchomortal">
+        <img src="img/coupe/coupe_icon.jpg" data-hero="coupe">
+        <img src="img/invisigal/invisigal_icon.jpg" data-hero="invisigal">
+        <img src="img/flambae/flambae_icon.jpg" data-hero="flambae">
+        <img src="img/malevola/malevola_icon.jpg" data-hero="malevola">
+        <img src="img/golem/golem_icon.jpg" data-hero="golem">
+        <img src="img/prisma/prisma_icon.jpg" data-hero="prisma">
+    </div>
 
-            <ul class="info-lista">
-                <li>🎂 <span id="edad"></span></li>
-                <li>📍 <span id="nacimiento"></span></li>
-                <li>🗓️ <span id="reclutamiento"></span></li>
-                <li>🟢 <span id="activo"></span></li>
-                <li>🧬 <span id="mutante"></span></li>
-                <li>📏 <span id="altura"></span></li>
-            </ul>
-        </div>
+    <!-- La ficha del héroe (al principio está oculta y aparece al elegir uno) -->
+    <div id="hero-card" class="hidden">
 
-        <div class="ficha-der">
-            <h3>Atributos</h3>
+        <div id="hero-content">
 
-            <div class="atributo-box">
-                <span>⚔️ Combate</span>
-                <div class="barra"><div id="combate"></div></div>
+            <!-- Columna izquierda: nombre + imagen grande -->
+            <div id="left-panel">
+                <h2 id="hero-name"></h2>
+
+                <!-- La imagen grande va de fondo para poder alinearla por abajo -->
+                <div id="hero-main-img"></div>
             </div>
 
-            <div class="atributo-box">
-                <span>💪 Fuerza</span>
-                <div class="barra"><div id="fuerza"></div></div>
+            <!-- Columna del medio: mugshot + datos del héroe -->
+            <div id="center-panel">
+                <img id="hero-mugshot">
+
+                <!-- Información del héroe (edad, lugar, etc.) -->
+                <div id="info">
+                    <p>🎂 <strong>Edad:</strong> <span id="edad"></span></p>
+                    <p>📍 <strong>Nacimiento:</strong> <span id="nacimiento"></span></p>
+                    <p>📅 <strong>Reclutamiento:</strong> <span id="reclutamiento"></span></p>
+                    <p>🟢 <strong>Activo:</strong> <span id="activo"></span></p>
+                    <p>🧬 <strong>Mutante:</strong> <span id="mutante"></span></p>
+                    <p>📏 <strong>Altura:</strong> <span id="altura"></span></p>
+                </div>
             </div>
 
-            <div class="atributo-box">
-                <span>🧠 Intelecto</span>
-                <div class="barra"><div id="intelecto"></div></div>
+            <!-- Columna derecha: barras con los atributos -->
+            <div id="right-panel">
+                <h3>Atributos</h3>
+
+                <label>⚔️ Combate</label>
+                <div class="bar"><div id="combate-bar"></div></div>
+
+                <label>💪 Fuerza</label>
+                <div class="bar"><div id="fuerza-bar"></div></div>
+
+                <label>🧠 Intelecto</label>
+                <div class="bar"><div id="intelecto-bar"></div></div>
+
+                <label>💬 Carisma</label>
+                <div class="bar"><div id="carisma-bar"></div></div>
+
+                <label>🏃 Movilidad</label>
+                <div class="bar"><div id="movilidad-bar"></div></div>
             </div>
 
-            <div class="atributo-box">
-                <span>💬 Carisma</span>
-                <div class="barra"><div id="carisma"></div></div>
-            </div>
-
-            <div class="atributo-box">
-                <span>🏃 Movilidad</span>
-                <div class="barra"><div id="movilidad"></div></div>
-            </div>
         </div>
     </div>
 
-    <!-- ICONOS DE HÉROES -->
-    <div class="iconos">
-        <img class="icono" data-hero="sonar" src="img/sonar/sonar_icon.jpg" alt="Sonar">
-
-        <img class="icono" data-hero="gancho" src="img/ganchomortal/ganchomortal_icon.jpg" alt="Gancho">
-
-        <img class="icono" data-hero="flambae" src="img/flambae/flambae_icon.jpg" alt="Flambae">
-
-        <img class="icono" data-hero="malevola" src="img/malevola/malevola_icon.jpg" alt="Malévola">
-
-        <img class="icono" data-hero="invisigal" src="img/invisigal/invisigal_icon.jpg" alt="Invisigal">
-
-        <img class="icono" data-hero="golem" src="img/golem/golem_icon.jpg" alt="Gólem">
-
-        <img class="icono" data-hero="coupe" src="img/coupe/coupe_icon.jpg" alt="Coupe">
-
-        <img class="icono" data-hero="prisma" src="img/prisma/prisma_icon.jpg" alt="Prisma">
-    </div>
-
+    <!-- Archivo JS con toda la lógica para cambiar entre héroes -->
     <script src="script.js"></script>
 </body>
 

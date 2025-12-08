@@ -8,9 +8,9 @@ La idea era crear y manejar una base de datos de héroes (Del videojuego Dispatc
 
 El trabajo se divide en dos partes:
 
-🔹 Backend: Servidor con Express + base de datos SQLite.
+Backend: Servidor con Express + base de datos SQLite.
 
-🔹 Frontend: Página web donde el usuario puede ver a los héroes, sus datos y sus atributos.
+Frontend: Página web donde el usuario puede ver a los héroes, sus datos y sus atributos.
 
 Además de programar, se pedía documentar bien el proceso, así que aquí explico lo que hicimos, los problemas que fueron saliendo y cómo se solucionaron.
 
