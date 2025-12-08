@@ -115,26 +115,26 @@ diseño responsive para móvil
 
 
 4. Problemas encontrados y soluciones
-✔ Problema 1: Las fichas cambiaban de tamaño
+Problema 1: Las fichas cambiaban de tamaño
 
 Solución: usar un grid fijo y altura mínima para que todas se vean iguales.
 
-✔ Problema 2: Las barras de atributos se salían
+Problema 2: Las barras de atributos se salían
 
 Solución: ajustar anchos, padding, box-sizing y reorganizar columnas.
 
-🏁 6. Conclusión general
+6. Conclusión general
 
 Después de acabar el backend y el frontend, el proyecto completo cumple los requisitos del curso:
 
-✔ Backend funcional con rutas REST
+Backend funcional con rutas REST
 
-✔ Base de datos SQLite
+Base de datos SQLite
 
-✔ Pruebas con Postman
+Pruebas con Postman
 
-✔ Web organizada y bonita
+Web organizada y bonita
 
-✔ Interacción con JavaScript
+Interacción con JavaScript
 
-✔ Buen uso de HTML y CSS
+Buen uso de HTML y CSS
