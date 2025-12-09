@@ -166,6 +166,8 @@ header h1 {
 }
 
 /* Recuadro donde van los datos */
+
+/* Añadimos un flex para poder darle la vuelta a los atributos (Ejercicio 5 autoria) */
 #info {
   display: flex;
       background: linear-gradient(180deg, #fff0c9, #ffeab7);
@@ -252,6 +254,8 @@ label {
   #info p { font-size: 17px; }
 }
 
+
+/* Metemos un display none para que la descripcion no salga en dispositivo movil*/
 @media (max-width: 560px) {
    #DescripcionEntera {display: none;}
 }
