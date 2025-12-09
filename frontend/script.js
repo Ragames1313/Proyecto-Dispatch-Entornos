@@ -11,6 +11,7 @@ const heroData = {
         activo: "Sí",
         mutante: "Sí",
         altura: "1.83 m",
+        descripcion: "Se convierte en un murcielago tajo guapo",
         atributos: { combate: 20, fuerza: 30, intelecto: 70, carisma: 50, movilidad: 60 },
         theme: "theme-sonar"
     },
@@ -25,6 +26,7 @@ const heroData = {
         activo: "Sí",
         mutante: "No",
         altura: "1.05 m",
+        descripcion: "Nada le puede hacer daño",
         atributos: { combate: 80, fuerza: 70, intelecto: 40, carisma: 30, movilidad: 20 },
         theme: "theme-ganchomortal"
     },
@@ -39,6 +41,7 @@ const heroData = {
         activo: "Sí",
         mutante: "No",
         altura: "1.77 m",
+        descripcion: "Gran poder en combate",
         atributos: { combate: 60, fuerza: 50, intelecto: 40, carisma: 30, movilidad: 70 },
         theme: "theme-coupe"
     },
@@ -53,6 +56,7 @@ const heroData = {
         activo: "Sí",
         mutante: "No",
         altura: "1.65 m",
+        descripcion: "Se puede hacer invisible, tiene asma",
         atributos: { combate: 40, fuerza: 30, intelecto: 60, carisma: 40, movilidad: 80 },
         theme: "theme-invisigal"
     },
@@ -67,6 +71,7 @@ const heroData = {
         activo: "Sí",
         mutante: "No",
         altura: "1.83 m",
+        descripcion: "Controla el fuego y es inmune a él",
         atributos: { combate: 70, fuerza: 80, intelecto: 30, carisma: 40, movilidad: 50 },
         theme: "theme-flambae"
     },
@@ -81,6 +86,7 @@ const heroData = {
         activo: "Sí",
         mutante: "Sí",
         altura: "2.0666 m",
+        descripcion: "Viene del infierno, es atea",
         atributos: { combate: 90, fuerza: 95, intelecto: 40, carisma: 60, movilidad: 30 },
         theme: "theme-malevola"
     },
@@ -95,6 +101,7 @@ const heroData = {
         activo: "Sí",
         mutante: "Sí",
         altura: "2.10 m",
+        descripcion: "Un golem",
         atributos: { combate: 60, fuerza: 100, intelecto: 20, carisma: 25, movilidad: 10 },
         theme: "theme-golem"
     },
@@ -109,6 +116,7 @@ const heroData = {
         activo: "Sí",
         mutante: "No",
         altura: "1.63 m",
+        descripcion: "Controla la luz y puede crear ilusiones",
         atributos: { combate: 40, fuerza: 20, intelecto: 50, carisma: 90, movilidad: 40 },
         theme: "theme-prisma"
     }
@@ -153,6 +161,7 @@ icons.forEach(icon => {
         document.getElementById("activo").textContent = data.activo;
         document.getElementById("mutante").textContent = data.mutante;
         document.getElementById("altura").textContent = data.altura;
+        document.getElementById("descripcion").textContent = data.descripcion;
 
         // Imagen grande
         mainDiv.style.backgroundImage = `url("${data.main}")`;

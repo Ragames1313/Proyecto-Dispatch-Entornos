@@ -248,3 +248,7 @@ label {
   header h1 { font-size: 30px; }
   #info p { font-size: 17px; }
 }
+
+@media (max-width: 560px) {
+   #DescripcionEntera {display: none;}
+}

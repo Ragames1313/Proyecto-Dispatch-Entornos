@@ -36,8 +36,8 @@ app.post('/heroes', (req, res) => {
 
     const sql = `
         INSERT INTO Heroes 
-        (NombreHeroe, NombreReal, Edad, LugarNacimiento, FechaReclutamiento, Activo, Mutante, Altura) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`;
+        (NombreHeroe, NombreReal, Edad, LugarNacimiento, FechaReclutamiento, Activo, Mutante, Altura, Descripcion) 
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`;
 
     db.run(sql,
         [
@@ -48,7 +48,8 @@ app.post('/heroes', (req, res) => {
             heroe.FechaReclutamiento,
             heroe.Activo,
             heroe.Mutante,
-            heroe.Altura
+            heroe.Altura,
+            heroe.Descripcion
         ],
         function (err) {
             if (err) return res.status(500).json({ error: err.message });
@@ -70,7 +71,8 @@ app.put('/heroes/:id', (req, res) => {
             FechaReclutamiento = ?,
             Activo = ?,
             Mutante = ?,
-            Altura = ?
+            Altura = ?,
+            Descripcion = ?
         WHERE ID = ?`;
 
     db.run(sql,
@@ -83,6 +85,7 @@ app.put('/heroes/:id', (req, res) => {
             hero.Activo,
             hero.Mutante,
             hero.Altura,
+            hero.Descripcion,
             req.params.id
         ],
         function (err) {
